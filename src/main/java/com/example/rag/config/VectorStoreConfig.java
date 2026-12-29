@@ -11,8 +11,10 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.qdrant.QdrantVectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.Resource;
 
 import java.io.File;
@@ -43,5 +45,14 @@ public class VectorStoreConfig {
 //        }
 //        return simpleVectorStore;
 //    }
+
+    @Bean
+    @ConditionalOnProperty(prefix = "semantic-cache", name = "qdrant", havingValue = "true")
+    VectorStore cacheVectorStore(QdrantClient qdrantClient, EmbeddingModel embeddingModel) {
+        return QdrantVectorStore.builder(qdrantClient, embeddingModel)
+                .collectionName("semantic-cache")
+                .initializeSchema(true) //create it on startup
+                .build();
+    }
 
 }

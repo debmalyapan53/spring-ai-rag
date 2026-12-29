@@ -1,5 +1,6 @@
 package com.example.rag.config;
 
+import org.springframework.ai.chat.cache.semantic.SemanticCacheAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -36,9 +37,10 @@ public class RAGChatClientConfig {
     public ChatClient ragChatClient(OllamaChatModel chatModel,
                                     MessageChatMemoryAdvisor memoryAdvisor,
                                     SimpleLoggerAdvisor loggerAdvisor,
-                                    RetrievalAugmentationAdvisor retrievalAugmentationAdvisor) {
+                                    RetrievalAugmentationAdvisor retrievalAugmentationAdvisor,
+                                    SemanticCacheAdvisor semanticCacheAdvisor) {
         return ChatClient.builder(chatModel)
-                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor, retrievalAugmentationAdvisor))
+                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor, retrievalAugmentationAdvisor, semanticCacheAdvisor))
                 .build();
     }
 

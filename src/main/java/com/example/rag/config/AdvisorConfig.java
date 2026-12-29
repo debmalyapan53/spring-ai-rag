@@ -1,5 +1,7 @@
 package com.example.rag.config;
 
+import org.springframework.ai.chat.cache.semantic.SemanticCache;
+import org.springframework.ai.chat.cache.semantic.SemanticCacheAdvisor;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
@@ -10,6 +12,8 @@ import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import static org.springframework.ai.chat.memory.ChatMemory.CONVERSATION_ID;
 
 @Configuration
 public class AdvisorConfig {
@@ -38,5 +42,12 @@ public class AdvisorConfig {
     ChatMemory chatMemory(JdbcChatMemoryRepository jdbcChatMemoryRepository) {
         return MessageWindowChatMemory.builder().maxMessages(10)                //default is 20
                 .chatMemoryRepository(jdbcChatMemoryRepository).build();
+    }
+
+    @Bean
+    public SemanticCacheAdvisor semanticCacheAdvisor(SemanticCache cache) {
+        return SemanticCacheAdvisor.builder().cache(cache)
+                .scopeResolver(request -> (String) request.context().get(CONVERSATION_ID))
+                .build();
     }
 }
