@@ -31,3 +31,4 @@ A sample code for file based simple vector db is also demonstrated by generating
 2. Vector DB (powered by Qdrant) -> to store embeddings
 3. Apache Tika -> document reader, chunker
 4. H2 (In-memory DB) -> used as chat memory
+5. Redis / Qdrant -> for semantic caching 
